@@ -29,6 +29,12 @@ buka:
 
 **http://localhost:8000**
 
+Bila port 8000 sudah dipakai layanan lain, jalankan di port berbeda:
+
+```bash
+PORT=8080 docker compose up --build     # lalu buka http://localhost:8080
+```
+
 Menghentikan:
 
 ```bash
