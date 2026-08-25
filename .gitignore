@@ -1,0 +1,27 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# --- Virtual environment ---
+Code/.venv/
+.venv/
+venv/
+
+# --- Notebook ---
+.ipynb_checkpoints/
+
+# --- Editor / OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# --- Berkas panitia, bukan karya tim ---
+*.pdf
+
+# --- Model lama yang sudah tidak dipakai ---
+# Digantikan oleh xgboost_predictive_maintenance.pkl
+Code/failure_model.joblib
+Code/pabriksiaga_xgboost_pipeline.joblib

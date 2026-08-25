@@ -1,0 +1,20 @@
+.git/
+.gitignore
+
+# Virtual environment host — jangan ikut ke image
+Code/.venv/
+
+# Cache Python
+**/__pycache__/
+**/*.py[cod]
+.ipynb_checkpoints/
+
+# Model lama yang sudah tidak dipakai
+Code/failure_model.joblib
+Code/pabriksiaga_xgboost_pipeline.joblib
+
+# Dokumen besar yang tidak dibutuhkan saat runtime
+*.pdf
+
+# Skrip khusus Windows
+Code/webapp/JALANKAN.bat

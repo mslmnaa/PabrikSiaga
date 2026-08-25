@@ -1,0 +1,14 @@
+# Normalisasi akhir baris. Berkas yang dieksekusi di dalam container Linux
+# dipaksa LF agar tidak rusak ketika repo di-clone dari Windows.
+* text=auto
+
+Dockerfile      text eol=lf
+*.yml           text eol=lf
+*.py            text eol=lf
+*.sh            text eol=lf
+requirements*.txt text eol=lf
+
+# Berkas biner
+*.pkl           binary
+*.joblib        binary
+*.ipynb         -text
