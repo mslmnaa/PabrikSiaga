@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PabrikSiaga — Prediksi Kegagalan Mesin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="container">
+      <div class="nav-inner">
+        <div class="brand">
+          <div class="bt">
+            <b>PabrikSiaga</b>
+            <span>Prediksi Dini Kegagalan Mesin</span>
+          </div>
+        </div>
+        <div class="spacer"></div>
+        <div class="model-badge">
+          <span class="dot"></span>
+          <span>Model: <b id="modelName">memuat…</b></span>
+        </div>
+        <button class="theme-toggle" id="themeToggle" title="Ganti tema" aria-label="Ganti tema">◐</button>
+      </div>
+      <nav class="tabs">
+        <button data-view="predict" class="active">Prediksi Manual</button>
+        <button data-view="batch">Prediksi Massal</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+
+      <!-- ============ PREDICT ============ -->
+      <section id="predict" class="view active">
+        <div class="section-head">
+          <span class="eyebrow">Prediksi Manual</span>
+          <h2>Masukkan Parameter Mesin</h2>
+          <p>Sistem memperkirakan risiko kegagalan beserta faktor pendorongnya.</p>
+        </div>
+
+        <div class="grid cols-2">
+          <div class="card">
+            <h3 class="card-title">Parameter Mesin</h3>
+            <div class="form-grid" id="formGrid"></div>
+            <div class="actions">
+              <button class="btn" id="btnPredict">Prediksi Sekarang</button>
+              <button class="btn btn-ghost" id="btnRandom">Contoh Acak</button>
+              <button class="btn btn-ghost" id="btnReset">Reset</button>
+            </div>
+          </div>
+
+          <div class="card" id="resultCard">
+            <div class="result-empty" id="resultEmpty">
+              <svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M3 3v18h18"/><path d="M7 14l3-4 3 3 4-6"/>
+              </svg>
+              <p>Hasil prediksi akan tampil di sini.<br>Isi parameter lalu klik <b>Prediksi Sekarang</b>.</p>
+            </div>
+            <div id="resultBody" class="hidden"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ BATCH ============ -->
+      <section id="batch" class="view">
+        <div class="section-head">
+          <span class="eyebrow">Prediksi Massal</span>
+          <h2>Analisis Banyak Mesin via CSV</h2>
+          <p>Unggah file CSV berisi banyak mesin untuk diprediksi sekaligus.</p>
+        </div>
+
+        <div class="card pad">
+          <div class="toolbar" style="margin-bottom:14px;">
+            <a class="btn btn-ghost" href="/api/sample-csv" download="contoh_pabriksiaga.csv">Unduh Template CSV</a>
+            <span class="note-inline">Kolom wajib: Type, Air temperature [K], Process temperature [K], Rotational speed [rpm], Torque [Nm], Tool wear [min]</span>
+          </div>
+          <div class="drop" id="drop">
+            <div class="ico">
+              <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M12 16V4M8 8l4-4 4 4"/><path d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2"/>
+              </svg>
+            </div>
+            <p><b>Klik untuk pilih file</b> atau seret &amp; lepas CSV di sini</p>
+            <input type="file" id="fileInput" accept=".csv" class="hidden" />
+          </div>
+        </div>
+
+        <div id="batchResult" class="hidden">
+          <div class="batch-summary" id="batchSummary"></div>
+          <div class="card">
+            <h3 class="card-title">Detail Per Mesin</h3>
+            <div class="pad" style="padding-bottom:8px;">
+              <select id="filterRisk" style="max-width:240px; background:var(--bg); border:1px solid var(--line); color:var(--text); padding:10px 12px; border-radius:10px; font-family:Inter;">
+                <option value="all">Semua tingkat risiko</option>
+                <option value="1">Hanya yang ditandai berisiko</option>
+              </select>
+            </div>
+            <div class="tbl-wrap">
+              <table class="tbl">
+                <thead>
+                  <tr><th>#</th><th>Tipe</th><th>Probabilitas Gagal</th><th>Risiko</th><th>Keputusan</th></tr>
+                </thead>
+                <tbody id="batchRows"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      PabrikSiaga · Predictive Maintenance · <span id="footerModel"></span>
+    </div>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
