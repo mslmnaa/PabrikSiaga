@@ -1,0 +1,19 @@
+# Dependensi runtime PabrikSiaga (backend + inferensi model).
+# Versi dikunci agar berkas model .pkl dapat di-unpickle dengan benar:
+# model dilatih memakai scikit-learn 1.6.1 dan xgboost 3.3.0.
+
+# --- Web server ---
+fastapi==0.141.1
+uvicorn==0.52.4
+python-multipart==0.0.32
+
+# --- Data & inferensi ---
+joblib==1.5.3
+numpy==2.0.2
+pandas==2.2.2
+scikit-learn==1.6.1
+scipy==1.18.1
+xgboost==3.3.0
+
+# --- Penjelasan prediksi ---
+shap==0.52.0
